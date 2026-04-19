@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Livet i arbetarbostäderna i Åryd</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Georgia", serif;
+      background: #f4f1ec;
+      color: #222;
+      line-height: 1.8;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: 60px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .play-btn {
+      display: inline-block;
+      padding: 12px 22px;
+      margin: 30px 0;
+      background: #222;
+      color: white;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      border: none;
+    }
+
+    .play-btn:hover {
+      background: #444;
+    }
+
+    .story p {
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    footer {
+      margin-top: 60px;
+      font-size: 14px;
+      color: #666;
+      border-top: 1px solid #ddd;
+      padding-top: 20px;
+    }
+
+    footer a {
+      color: #000;
+      text-decoration: underline;
+    }
+
+    /* HIDE PLAYER */
+    #sc-player {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+```
+<h1>Livet i arbetarbostäderna i Åryd</h1>
+
+<!-- PLAY BUTTON -->
+<button class="play-btn" onclick="playAudio()">
+  🎧 Lyssna på berättelsen
+</button>
+
+<!-- HIDDEN SOUND CLOUD PLAYER -->
+<iframe id="sc-player"
+  width="100%" height="166"
+  scrolling="no" frameborder="no"
+  src="https://w.soundcloud.com/player/?url=https://soundcloud.com/muhammad-usman-450686858/bosta-derna">
+</iframe>
+
+<!-- STORY -->
+<div class="story">
+
+  <p>I Åryd, liksom i många andra brukssamhällen, var bostaden nära kopplad till arbetet. De som arbetade vid järnbruket, i skogen eller vid andra verksamheter bodde ofta i så kallade arbetarbostäder.</p>
+
+  <p>Dessa bostäder låg nära arbetsplatserna och var byggda för att rymma flera familjer. De var enkla och funktionella, ofta med små rum där hela familjer levde tillsammans.</p>
+
+  <p>Utrymmet var begränsat och det fanns sällan möjlighet till avskildhet. Trots detta skapades en vardag där människor lärde sig att anpassa sig och dela på det som fanns.</p>
+
+  <p>Trångboddheten gjorde att grannar levde mycket nära varandra. Det innebar både utmaningar och möjligheter, men också att starka band växte fram mellan människor.</p>
+
+  <p>Man hjälptes åt med praktiska saker, delade resurser och stöttade varandra i vardagen. Gemenskapen blev en viktig del av livet.</p>
+
+  <p>Arbetslivet påverkade hela dygnsrytmen. Dagarna började tidigt och var ofta långa, med fysiskt krävande arbete i skogen, vid bruket eller i andra verksamheter.</p>
+
+  <p>När man kom hem fortsatte arbetet. Ved skulle huggas, mat lagas och djur tas om hand. Många hushåll hade egna djur som krävde daglig omsorg.</p>
+
+  <p>Barnen deltog tidigt i arbetet och lärde sig genom att hjälpa till. Att bära ved, hämta vatten och ta hand om djur var en naturlig del av uppväxten.</p>
+
+  <p>Trots enkla levnadsförhållanden fanns en stark känsla av gemenskap. Högtider och speciella tillfällen firades tillsammans, och människor skapade glädje i vardagen.</p>
+
+  <p>Det sociala livet utspelade sig nära bostäderna, med samtal, möten och gemensamma aktiviteter. Relationerna mellan människor var en central del av tillvaron.</p>
+
+  <p>Samtidigt fanns svårigheter som ekonomiska begränsningar och hårt arbete. Men genom samarbete och gemenskap skapades en stabil vardag.</p>
+
+  <p>Med tiden förändrades bostäderna och levnadsstandarden förbättrades. Men minnena av livet i arbetarbostäderna lever kvar.</p>
+
+  <p>Det är en berättelse om vardag, om anpassning och om människor som tillsammans skapade ett liv under enkla men meningsfulla förhållanden.</p>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  Denna berättelse är baserad på material från Hemmesjö hembygdsförening.<br><br>
+
+  Vill du läsa mer om Åryd och ta del av fler historier,
+  finns böcker att köpa via deras webbplats:<br>
+
+  <a href="https://www.hembygd.se/hemmesjo" target="_blank">
+    Besök webbplats
+  </a>
+</footer>
+```
+
+  </div>
+
+  <!-- SOUNDCLOUD API -->
+
+  <script src="https://w.soundcloud.com/player/api.js"></script>
+
+  <!-- SCRIPT -->
+
+  <script>
+    var iframe = document.getElementById('sc-player');
+    var widget = SC.Widget(iframe);
+
+    var isPlaying = false;
+    var isReady = false;
+
+    widget.bind(SC.Widget.Events.READY, function() {
+      isReady = true;
+    });
+
+    function playAudio() {
+      if (!isReady) return;
+
+      var btn = document.querySelector('.play-btn');
+
+      if (isPlaying) {
+        widget.pause();
+        isPlaying = false;
+        btn.innerText = "🎧 Lyssna på berättelsen";
+      } else {
+        widget.play();
+        isPlaying = true;
+        btn.innerText = "⏸ Pausa berättelsen";
+      }
+    }
+  </script>
+
+</body>
+</html>
